@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Cozy Cabin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    color: #e8d5b7;
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    color: #f0e6d2;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 20px;
+  }
+
+  .room {
+    background: linear-gradient(180deg, #2c2c44 0%, #1f1f35 100%);
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .window {
+    width: 100%;
+    height: 110px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    border-radius: 10px;
+    margin-bottom: 22px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #3d3d5c;
+  }
+
+  .snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-10px); opacity: 0.9; }
+    100% { transform: translateY(120px); opacity: 0.2; }
+  }
+
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+
+  .coziness {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bar-bg {
+    width: 120px;
+    height: 10px;
+    background: #2a2a40;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #c9a66b, #e8c9a0);
+    border-radius: 5px;
+    transition: width 0.4s ease;
+  }
+
+  .message {
+    min-height: 52px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-bottom: 20px;
+    color: #f0e6d2;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  button {
+    background: #3a3a58;
+    border: none;
+    color: #e8d5b7;
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: #4a4a6e;
+    transform: translateY(-1px);
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .mute-btn {
+    background: #2f2f4a;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+
+  .fire-glow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(255,160,60,0.25) 0%, transparent 70%);
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Little Cozy Cabin</h1>
+    <p class="subtitle">A quiet winter night</p>
+
+    <div class="room">
+      <div class="window" id="window"></div>
+
+      <div class="status">
+        <div class="coziness">
+          <span>Coziness</span>
+          <div class="bar-bg">
+            <div class="bar-fill" id="bar" style="width: 55%"></div>
+          </div>
+        </div>
+        <div id="time">Night • 0 min</div>
+      </div>
+
+      <div class="message" id="msg">
+        The cabin is quiet. Soft snow falls outside the window. The fire crackles gently.
+      </div>
+
+      <div class="actions">
+        <button id="btnFire">Add wood to fire</button>
+        <button id="btnTea">Sip hot tea</button>
+        <button id="btnCat">Pet the cat</button>
+        <button id="btnBook">Read a little</button>
+      </div>
+
+      <div class="controls">
+        <span>Click anything to start sounds</span>
+        <button class="mute-btn" id="btnMute">Mute</button>
+      </div>
+
+      <div class="fire-glow" id="glow"></div>
+    </div>
+
+    <p class="footer">Just rest. No pressure.</p>
+  </div>
+
+<script>
+  // ========== AUDIO ENGINE (no external files) ==========
+  let audioCtx = null;
+  let muted = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playTone(freq, type, duration, volume = 0.08, slide = 0) {
+    if (muted || !audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    if (slide !== 0) {
+      osc.frequency.linearRampToValueAtTime(freq + slide, audioCtx.currentTime + duration);
+    }
+    gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playFire() {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => {
+        playTone(90 + Math.random() * 40, 'sawtooth', 0.08, 0.03);
+      }, i * 40);
+    }
+    playTone(120, 'triangle', 0.35, 0.04);
+  }
+
+  function playTea() {
+    playTone(520, 'sine', 0.15, 0.06, -80);
+    setTimeout(() => playTone(380, 'sine', 0.25, 0.05), 120);
+  }
+
+  function playCat() {
+    playTone(180, 'sine', 0.4, 0.05, -30);
+    setTimeout(() => playTone(160, 'sine', 0.5, 0.04, -20), 180);
+  }
+
+  function playBook() {
+    playTone(240, 'triangle', 0.12, 0.04);
+    setTimeout(() => playTone(190, 'triangle', 0.18, 0.03), 80);
+  }
+
+  // ========== GAME STATE ==========
+  let coziness = 55;
+  let fire = 70;
+  let minutes = 0;
+  let teaCool = false;
+
+  const bar = document.getElementById('bar');
+  const msg = document.getElementById('msg');
+  const timeEl = document.getElementById('time');
+  const glow = document.getElementById('glow');
+  const windowEl = document.getElementById('window');
+  const muteBtn = document.getElementById('btnMute');
+
+  const messages = {
+    fire: [
+      "You place another log on the fire. Warmth spreads through the room.",
+      "The flames leap higher. Orange light dances on the walls.",
+      "A soft crackle fills the silence. The cabin feels safer."
+    ],
+    tea: [
+      "The tea is still warm. It tastes of honey and quiet evenings.",
+      "You hold the cup with both hands. Steam rises gently.",
+      "A slow sip. Everything feels a little softer."
+    ],
+    cat: [
+      "The cat stretches, then presses against your hand. A low purr starts.",
+      "Soft fur under your fingers. The cat closes its eyes.",
+      "A tiny head bump. The cat seems content."
+    ],
+    book: [
+      "You turn a page. The story is gentle and far away.",
+      "Words blur a little in the firelight. You don’t mind.",
+      "A quiet chapter ends. You close the book for a moment."
+    ],
+    low: [
+      "The fire is getting low. The room feels cooler.",
+      "A small chill slips under the door.",
+      "You should tend the fire soon."
+    ],
+    high: [
+      "Everything feels just right.",
+      "The cabin is perfectly warm.",
+      "A deep sense of calm settles over you."
+    ]
+  };
+
+  function randomMsg(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function update() {
+    coziness = Math.max(0, Math.min(100, coziness));
+    fire = Math.max(0, Math.min(100, fire));
+
+    bar.style.width = coziness + '%';
+    glow.style.opacity = fire / 100;
+
+    fire -= 0.35;
+    if (fire < 25) {
+      coziness -= 0.25;
+    } else if (fire > 60) {
+      coziness += 0.08;
+    }
+
+    minutes += 0.4;
+    timeEl.textContent = `Night • ${Math.floor(minutes)} min`;
+
+    if (coziness > 88 && Math.random() < 0.02) {
+      msg.textContent = randomMsg(messages.high);
+    }
+    if (fire < 20 && Math.random() < 0.03) {
+      msg.textContent = randomMsg(messages.low);
+    }
+  }
+
+  function createSnow() {
+    for (let i = 0; i < 18; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      const size = Math.random() * 3 + 1.5;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.animationDuration = (Math.random() * 4 + 3) + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      windowEl.appendChild(flake);
+    }
+  }
+
+  // ========== BUTTONS ==========
+  document.getElementById('btnFire').onclick = () => {
+    initAudio();
+    playFire();
+    fire = Math.min(100, fire + 28);
+    coziness += 6;
+    msg.textContent = randomMsg(messages.fire);
+  };
+
+  document.getElementById('btnTea').onclick = () => {
+    initAudio();
+    if (teaCool) {
+      msg.textContent = "The tea has gone cold. You warm it by the fire first.";
+      teaCool = false;
+      return;
+    }
+    playTea();
+    coziness += 8;
+    msg.textContent = randomMsg(messages.tea);
+    teaCool = true;
+    setTimeout(() => { teaCool = false; }, 12000);
+  };
+
+  document.getElementById('btnCat').onclick = () => {
+    initAudio();
+    playCat();
+    coziness += 7;
+    msg.textContent = randomMsg(messages.cat);
+  };
+
+  document.getElementById('btnBook').onclick = () => {
+    initAudio();
+    playBook();
+    coziness += 5;
+    msg.textContent = randomMsg(messages.book);
+  };
+
+  muteBtn.onclick = () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? "Unmute" : "Mute";
+  };
+
+  // Start
+  createSnow();
+  setInterval(update, 800);
+</script>
+</body>
+</html>
